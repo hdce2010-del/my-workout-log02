@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10251e"><title>我的訓練日誌 v3.0｜歷史連動課表</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10251e"><title>我的訓練日誌 v4.1｜ChatGPT 課表匯入 v3.1｜隔日肌群保護</title><style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC',sans-serif;color:#173329;background:#f3f6f2}*{box-sizing:border-box}body{margin:0}.wrap{max-width:720px;margin:auto;padding:16px 14px 80px}header{background:#102c23;color:white;padding:25px 18px;border-radius:0 0 23px 23px}header h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#bbd6c7;font-size:13px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{border-radius:40px;background:#d8eee1;color:#175438;padding:7px 10px;font-size:12px;font-weight:700}.card{background:white;border:1px solid #e2e9e3;border-radius:17px;padding:16px;margin-top:13px;box-shadow:0 2px 10px #163b2510}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{background:#f0f7f1;border-radius:12px;padding:12px}.stat strong{display:block;font-size:22px}.stat span{font-size:12px;color:#587166}label{display:block;font-size:12px;color:#52685b;margin-bottom:5px}input,textarea,select{font:inherit;width:100%;border:1px solid #d5dfd8;border-radius:10px;padding:10px;background:#fff;color:#20352a;min-width:0}textarea{min-height:75px}button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 13px;font-weight:650;background:#176d4a;color:#fff}button.secondary{background:#eaf1eb;color:#215b40}button.danger{background:#fff1f0;color:#a12f30}button.small{font-size:13px;padding:7px 9px}button:active{transform:scale(.99)}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.tabs button{min-width:0;min-height:52px;white-space:normal;overflow-wrap:anywhere;background:#e2e9e3;color:#31523e}.tabs button:last-child{grid-column:1/-1}.tabs button.active{background:#176d4a;color:white}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sectionhead h2{font-size:17px;margin:0}.exercise{border-top:1px solid #e8eee9;padding-top:14px;margin-top:14px}.exercise:first-child{border:0;margin-top:0;padding-top:0}.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0}.flex{flex:1}.set{display:grid;grid-template-columns:28px 52px 1fr 1fr;align-items:center;gap:8px;margin-top:8px;background:#f5f8f5;border-radius:11px;padding:8px}.set input[type=checkbox]{width:23px;height:23px;accent-color:#17744d}.set input{padding:8px}.set span{font-size:12px}.muted{font-size:12px;color:#65796d}.hidden{display:none}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions button{min-width:0;min-height:56px;line-height:1.4;overflow-wrap:anywhere}.notice{font-size:12px;line-height:1.6;background:#fff8e9;color:#6e551d;padding:12px;border-radius:12px;margin-top:14px}.history{width:100%;text-align:left;background:#f3f7f3;color:#244532;margin-top:8px}.footer{font-size:12px;color:#6a7d71;text-align:center;margin:22px 0}input[type=date]{min-height:43px} .smalltext{font-size:13px;line-height:1.5}.tag{font-size:11px;color:#26684c} .space{margin-top:12px}
 
 /* v2.2: mobile-friendly full-width selectors and action */
@@ -10,9 +10,15 @@
 @media(max-width:520px){.session-fields{grid-template-columns:minmax(0,1fr)}.session-fields>div{min-width:0}}
  .rep-entry{display:flex;flex-direction:column;gap:5px;min-width:0}.rep-entry select,.rep-entry input{width:100%;min-width:0}select[data-quick-field]{width:100%;margin-bottom:6px}.set{align-items:center}.set .rep-entry{flex:1;min-width:85px}
  .foot-choice{display:flex;gap:10px;align-items:center;margin:0 0 9px 0;padding:6px 10px;background:#f1f7f2;border-radius:9px;font-size:13px}.foot-choice select{flex:1;min-width:0}select[data-action-picker]{width:100%}
-</style></head><body><header><div class="wrap" style="padding:0"><div class="top"><div><h1>💪 我的訓練日誌</h1><p>逐組紀錄 · 自動儲存 · 歷史比較 · 手機友善編輯版</p></div><span id="saveStatus" class="pill">讀取中</span></div></div></header><main class="wrap"><div class="tabs"><button class="active" data-tab="today">今日訓練</button><button data-tab="history">歷史紀錄</button><button data-tab="backup">備份設定</button></div>
+#aiCoachCard,#smartPlanCard{display:none!important} .import-plan textarea{width:100%;min-height:130px;box-sizing:border-box;font:13px monospace} </style></head><body><header><div class="wrap" style="padding:0"><div class="top"><div><h1>💪 我的訓練日誌</h1><p>逐組紀錄 · 自動儲存 · 歷史比較 · 手機友善編輯版</p></div><span id="saveStatus" class="pill">讀取中</span></div></div></header><main class="wrap"><div class="tabs"><button class="active" data-tab="today">今日訓練</button><button data-tab="history">歷史紀錄</button><button data-tab="backup">備份設定</button></div>
 <section id="today"><div class="card"><div class="grid session-fields"><div><label>訓練日期</label><input id="date" type="date"></div><div><label>訓練類型</label><select id="type"><option>腿部＋內外側</option><option>上半身＋核心</option><option>全身</option><option>主動恢復</option><option>休息</option><option>自訂</option></select></div></div><div class="grid three space"><div class="stat"><strong id="doneCount">0/0</strong><span>完成組數</span></div><div class="stat"><strong id="kcal">0</strong><span>估計 kcal</span></div><div class="stat"><strong id="minutesView">0</strong><span>活動分鐘</span></div></div><p class="muted">填寫下方「實際訓練時間」，上方就會即時計算消耗熱量。未填時間顯示「—」，不亂估。熱量非手錶實測。</p></div>
-<div class="card" id="smartPlanCard"><h2 style="font-size:18px;margin:0 0 8px">🧠 依歷史紀錄安排下一次課表</h2><p class="muted">分析最近14天已完成的動作、肌群、組數與RIR。建議會隨紀錄更新；不會自行覆蓋已完成的課表。</p><div class="grid"><div><label>訓練地點</label><select id="smartLocation"><option value="gym">健身房</option><option value="home">居家啞鈴</option></select></div><div><label>目前恢復情況</label><select id="smartRecovery"><option value="good">恢復良好</option><option value="sore">肌肉仍痠痛</option><option value="tired">疲勞／背部不舒服</option></select></div></div><button id="smartGenerate" style="width:100%;margin-top:12px">根據近期紀錄產生建議課表</button><div id="smartReason" class="smalltext" style="margin-top:12px"></div><div id="smartPreview" class="smalltext" style="margin-top:10px"></div><button id="smartApply" class="secondary hidden" style="width:100%;margin-top:12px">套用建議課表到目前日期</button></div><div class="card"><h2 style="font-size:17px;margin-top:0">📋 固定課表（手動備選）</h2><p class="muted">此處是課表預覽。選好後按「套用課表」，再到下方「訓練動作」直接修改重量、次數與逐組勾選。若當天已有紀錄，會先要求確認，避免覆蓋。</p><div class="plan-picker"><select id="planSelect" aria-label="選擇訓練課表"><option value="gym">健身房｜腿後側＋內外側</option><option value="upper">居家｜上半身＋核心</option><option value="legs">居家｜腿部＋內側</option><option value="recovery">主動恢復</option><option value="gymfull">健身房｜腿部器械完整課表</option></select><button id="applyPlan">套用課表</button></div><p id="planHint" class="muted"></p><div id="planPreview" class="smalltext" style="margin-top:10px;padding:12px;background:#f0f7f1;border-radius:12px"><strong>健身房｜腿後側＋內外側</strong><p>腳踏車暖身｜低阻力｜5分鐘</p><p>腿後勾機｜18～23kg｜12下×3組</p><p>大腿內收機｜29kg｜15下×3組</p><p>大腿外展機｜43kg｜12下×2組</p><p>緩和活動｜徒手｜5分鐘</p></div></div><details class="card"><summary style="font-weight:700;cursor:pointer">查看所有 5 套課表內容（不需按套用）</summary><div style="line-height:1.9">
+<div class="card import-plan"><h2 style="font-size:18px;margin:0 0 8px">📥 匯入 ChatGPT 安排的課表</h2><p class="muted">由 ChatGPT 分析歷史後提供課表 JSON。複製貼入下方，先預覽再套用；已完成的訓練不會被覆蓋。</p><textarea id="chatPlanJson" placeholder='貼上 ChatGPT 提供的課表 JSON'></textarea><button id="previewChatPlan" type="button" style="width:100%">檢查並預覽課表</button><div id="chatPlanPreview" class="smalltext" style="margin:12px 0;white-space:pre-wrap" aria-live="polite"></div><button id="applyChatPlan" type="button" class="secondary hidden" style="width:100%">確認匯入課表</button></div><div class="card" id="aiCoachCard"><h2 style="font-size:18px;margin:0 0 8px">✨ AI 深度分析並安排下一次課表</h2>
+<p class="muted">需要先部署安全的 Cloudflare Worker，並設定自己的 OpenAI API 金鑰。金鑰只放在 Worker 的 Secret，不能填進 GitHub 網頁。</p>
+<label for="aiEndpoint">AI 服務網址（Worker URL）</label><input id="aiEndpoint" type="url" placeholder="https://你的-worker.workers.dev" autocomplete="url">
+<div class="grid"><div><label>地點</label><select id="aiLocation"><option value="gym">健身房</option><option value="home">居家</option></select></div><div><label>恢復情況</label><select id="aiRecovery"><option value="good">良好</option><option value="sore">仍有肌肉痠痛</option><option value="tired">疲勞或疼痛</option></select></div></div>
+<button id="aiGenerate" style="width:100%;margin-top:12px">AI 分析歷史並產生課表</button><p id="aiStatus" class="muted" aria-live="polite">尚未連線。原本的規則式排課仍可使用。</p>
+<div id="aiReport" class="smalltext" style="white-space:pre-wrap;margin-top:8px"></div><div id="aiPlanPreview" class="smalltext" style="margin-top:8px"></div>
+<button id="aiApply" class="secondary hidden" style="width:100%;margin-top:10px">確認並套用 AI 課表</button></div><div class="card" id="smartPlanCard"><h2 style="font-size:18px;margin:0 0 8px">🧠 依歷史紀錄安排下一次課表</h2><p class="muted">先分析最近7／14天的實際訓練、肌群頻率、重量、次數、RIR與疲勞，再提出下一次課表及理由。缺漏資料會註明，不會假裝已知。</p><div class="grid"><div><label>訓練地點</label><select id="smartLocation"><option value="gym">健身房</option><option value="home">居家啞鈴</option></select></div><div><label>目前恢復情況</label><select id="smartRecovery"><option value="good">恢復良好</option><option value="sore">肌肉仍痠痛</option><option value="tired">疲勞／背部不舒服</option></select></div></div><button id="smartGenerate" style="width:100%;margin-top:12px">根據近期紀錄產生建議課表</button><div id="smartReason" class="smalltext" style="margin-top:12px;white-space:pre-line"></div><div id="smartPreview" class="smalltext" style="margin-top:10px"></div><button id="smartApply" class="secondary hidden" style="width:100%;margin-top:12px">套用建議課表到目前日期</button></div><div class="card"><h2 style="font-size:17px;margin-top:0">📋 固定課表（手動備選）</h2><p class="muted">此處是課表預覽。選好後按「套用課表」，再到下方「訓練動作」直接修改重量、次數與逐組勾選。若當天已有紀錄，會先要求確認，避免覆蓋。</p><div class="plan-picker"><select id="planSelect" aria-label="選擇訓練課表"><option value="gym">健身房｜腿後側＋內外側</option><option value="upper">居家｜上半身＋核心</option><option value="legs">居家｜腿部＋內側</option><option value="recovery">主動恢復</option><option value="gymfull">健身房｜腿部器械完整課表</option></select><button id="applyPlan">套用課表</button></div><p id="planHint" class="muted"></p><div id="planPreview" class="smalltext" style="margin-top:10px;padding:12px;background:#f0f7f1;border-radius:12px"><strong>健身房｜腿後側＋內外側</strong><p>腳踏車暖身｜低阻力｜5分鐘</p><p>腿後勾機｜18～23kg｜12下×3組</p><p>大腿內收機｜29kg｜15下×3組</p><p>大腿外展機｜43kg｜12下×2組</p><p>緩和活動｜徒手｜5分鐘</p></div></div><details class="card"><summary style="font-weight:700;cursor:pointer">查看所有 5 套課表內容（不需按套用）</summary><div style="line-height:1.9">
 <p><b>健身房｜腿後側＋內外側</b>：腿後勾18～23kg 12×3、內收29kg 15×3、外展43kg 12×2。</p>
 <p><b>居家｜上半身＋核心</b>：臥推26kg 12×3、單手划船13kg 12×3、彎舉10kg 12×3、三頭伸展8kg 12～15×2、反向捲腹15×2、死蟲式12×1、抬腿12×3。</p>
 <p><b>居家｜腿部＋內側</b>：暫停深蹲26.3kg 10～12×3、相撲16.3kg 12～15×3、硬舉16.3kg 12～15×3、保加利亞分腿蹲每腿8×2、側躺內收15×2。</p>
@@ -98,7 +104,7 @@ $('#restoreHistory').onclick=()=>{if(!confirm('將依截圖更新11月1～17日�
 // v3: Offline, deterministic progression from this browser's own training history.
 const SMART_GROUPS={
  quad:/腿伸展|腿前伸|腿推|腳推|深蹲|分腿蹲|弓箭步/,
- posterior:/腿後勾|腿前勾|羅馬尼亞|硬舉|臀橋/,
+ posterior:/腿後勾|羅馬尼亞|硬舉|臀橋/,
  adductor:/內收|相撲|側躺內收/,
  chest:/臥推|伏地|胸推/,
  back:/划船|下拉|引體/,
@@ -178,9 +184,12 @@ const SMART_TEMPLATES={
 };
 let smartDraft=null;
 function makeSmartPlan(){
- const history=analyzeHistory(current);
+ // If the selected day has completed training, plan for the next day rather than re-planning today.
+ const todayHasWork=day.exercises.some(e=>isWorkExercise(e.name)&&completedSets(e)>0);
+ const targetDate=todayHasWork?new Date(dayTime(current)+86400000).toISOString().slice(0,10):current;
+ const history=analyzeHistory(targetDate);
  const recovery=$('#smartRecovery').value, location=$('#smartLocation').value;
- const today=dayTime(current);
+ const today=dayTime(targetDate);
  const days=[...new Set(history.recent.filter(([d,x])=>x.exercises.some(e=>completedSets(e)>0&&isWorkExercise(e.name))).map(([d])=>d))];
  const lastWorkout=days[0],gap=lastWorkout?Math.round((today-dayTime(lastWorkout))/86400000):null;
  const lastLeg=[history.last.quad,history.last.posterior,history.last.adductor].filter(Boolean).sort().at(-1);
@@ -192,14 +201,16 @@ function makeSmartPlan(){
  const reasons=[];
  let kind;
  if(recovery==='tired'||recovery==='sore'){kind='recovery';reasons.push('你選擇仍痠痛／疲勞，優先安排恢復，不自動增加負重。');}
- else if(gap!==null&&gap<=1){kind='recovery';reasons.push('距離上一次有紀錄的阻力訓練僅 '+gap+' 天，先安排恢復，避免連續高量訓練。');}
+ else if(gap!==null&&gap<=1){kind='recovery';reasons.push('距離上一次阻力訓練僅 '+gap+' 天，明天先恢復，避免連續高量訓練。');}
+ else if(legGap<=1){kind=upperGap>=2?'upper':'recovery';reasons.push('前一天剛練腿，禁止連續安排腿部；'+(kind==='upper'?'改安排上半身。':'上半身也剛訓練，先恢復。'));}
+ else if(upperGap<=1){kind=legGap>=2?'lower':'recovery';reasons.push('前一天剛練上半身，禁止連續安排上半身。');}
  else if(legGap<=2&&upperGap>2){kind='upper';reasons.push('最近腿部訓練較近（'+legGap+'天），改安排上半身。');}
  else if(upperGap<=2&&legGap>2){kind='lower';reasons.push('最近上半身訓練較近（'+upperGap+'天），改安排腿部。');}
  else {kind=legVolume>upperVolume?'upper':'lower';reasons.push('最近14天腿部關聯組數約'+legVolume+'、上半身關聯組數約'+upperVolume+'，優先安排近期較少的肌群。');}
  if(kind==='lower'&&legGap<2){kind='recovery';reasons.push('腿部距離上次訓練不足48小時，改為恢復。');}
  if(kind==='upper'&&upperGap<2){kind='recovery';reasons.push('上半身距離上次訓練不足48小時，改為恢復。');}
  if(kind==='recovery'){
- smartDraft={type:'主動恢復',notes:'個人化課表：'+reasons.join(' '),ex:[['輕鬆走路','徒手','10～20分鐘',1],['肩背活動','徒手','3分鐘',1],['緩和活動','徒手','5分鐘',1]],details:[]};
+ smartDraft={targetDate,type:'主動恢復',notes:'個人化課表：'+reasons.join(' '),ex:[['輕鬆走路','徒手','10～20分鐘',1],['肩背活動','徒手','3分鐘',1],['緩和活動','徒手','5分鐘',1]],details:[]};
  }else{
  const rows=SMART_TEMPLATES[location][kind], details=[];
  const ex=rows.map(([name,aliases,w,t,n])=>{
@@ -207,16 +218,34 @@ function makeSmartPlan(){
  details.push(name+'：'+p.detail);
  return [name,p.weight,p.target,n];
  });
- smartDraft={type:kind==='upper'?'上半身＋核心':'腿部＋內外側',notes:'個人化課表：'+reasons.join(' ')+' 每組保留2～3下餘力。',ex,details};
+ smartDraft={targetDate,type:kind==='upper'?'上半身＋核心':'腿部＋內外側',notes:'個人化課表：'+reasons.join(' ')+' 每組保留2～3下餘力；若疼痛則停止該動作。',ex,details};
  }
- const groupSummary='最近14天有 '+days.length+' 個阻力訓練日。'+(lastWorkout?'最近一次：'+lastWorkout+'。':'尚無完成的阻力訓練紀錄。');
- $('#smartReason').textContent=groupSummary+' '+reasons.join(' ');
+ const history7=history.recent.filter(([d])=>today-dayTime(d)<=7*86400000);
+ const countGroup=(entries,g)=>entries.reduce((n,[,x])=>n+(x.exercises||[]).reduce((sum,e)=>sum+(isWorkExercise(e.name)&&muscleGroups(e.name).includes(g)?completedSets(e):0),0),0);
+ const countSessions=(entries,g)=>entries.filter(([,x])=>(x.exercises||[]).some(e=>isWorkExercise(e.name)&&muscleGroups(e.name).includes(g)&&completedSets(e)>0)).length;
+ const stats=Object.keys(SMART_GROUPS).map(g=>`${({quad:'大腿前側',posterior:'大腿後側',adductor:'內收肌',chest:'胸',back:'背',shoulder:'肩',arms:'手臂',core:'核心'})[g]}：近7天 ${countGroup(history7,g)} 組／${countSessions(history7,g)}天，近14天 ${history.totals[g]} 組；上次 ${history.last[g]||'無紀錄'}`).join('\n');
+ const sessions=history.recent.slice(0,7).map(([d,x])=>{const done=(x.exercises||[]).filter(e=>isWorkExercise(e.name)&&completedSets(e)>0);return d+' '+(done.length?done.map(e=>e.name+' '+completedSets(e)+'組').join('、'):'休息／未完成');}).join('\n');
+ const rirs=history.recent.flatMap(([,x])=>(x.exercises||[]).flatMap(e=>(e.sets||[]).filter(z=>z.done&&z.rir!==''&&Number.isFinite(Number(z.rir))).map(z=>Number(z.rir))));
+ const failures=rirs.filter(n=>n<=1).length;
+ const missing=history.recent.flatMap(([,x])=>(x.exercises||[]).filter(e=>isWorkExercise(e.name)&&completedSets(e)>0&&(e.sets||[]).some(z=>z.done&&z.rir===''))).length;
+ const caution=failures?`近14天有 ${failures} 組紀錄RIR≤1；優先避免連續力竭。`:'';
+ const missingMsg=missing?`有 ${missing} 個已完成動作包含未填RIR，強度判斷有限。`:'';
+ const painHistory=history.recent.filter(([,x])=>/疼|痛|痠|酸|不適|受傷/.test(x.notes||'')).slice(0,3).map(([d,x])=>d+'：'+String(x.notes).slice(0,55));
+ const gapNote=lastWorkout?`最近一次阻力訓練：${lastWorkout}，距建議日 ${gap} 天。`:'近14天無可確認阻力訓練。';
+ const groupSummary=`【分析日期】${targetDate}${todayHasWork?'（目前日期已完成訓練，建議排隔天）':''}\n【最近訓練】\n${sessions||'尚無紀錄'}\n【各肌群負荷】\n${stats}\n【疲勞與資料完整性】\n${gapNote} ${caution} ${missingMsg}${painHistory.length?'\n備註中曾提及不適：'+painHistory.join('；'):''}\n【排課判斷】\n${reasons.join(' ')}\n訓練組數為動作涉及肌群的關聯組數，複合動作可能同時計入多個肌群，不能把各肌群數字直接相加。`;
+ $('#smartReason').textContent=groupSummary;
  $('#smartPreview').innerHTML='<strong>建議：'+esc(smartDraft.type)+'</strong><ol style="padding-left:22px">'+smartDraft.ex.map(x=>'<li>'+esc(x[0])+'｜'+esc(x[1])+'｜'+esc(x[2])+' × '+x[3]+'組</li>').join('')+'</ol>'+(smartDraft.details.length?'<details><summary>查看重量與次數建議依據</summary>'+smartDraft.details.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'<p class="muted">建議為規則式排程，並非醫療判斷；相同器械及相同計重方式才能直接比較重量。</p>';
  $('#smartApply').classList.remove('hidden');
 }
 $('#smartGenerate').onclick=makeSmartPlan;
 $('#smartApply').onclick=()=>{
  if(!smartDraft)return;
+ if(smartDraft.targetDate!==current){
+  if(!confirm('這是 '+smartDraft.targetDate+' 的課表。將切換到該日期套用，今天的訓練紀錄保持不變。確定嗎？'))return;
+  current=smartDraft.targetDate;
+  if(!db.days[current])db.days[current]=blank(current,[]);
+  day=db.days[current];
+ }
  if(day.exercises.some(e=>e.sets.some(z=>z.done||z.reps||z.rir))){
   alert('當天已有完成紀錄，為避免覆蓋，請先選擇另一個沒有紀錄的日期再套用。');return;
  }
@@ -224,6 +253,74 @@ $('#smartApply').onclick=()=>{
  day.exercises=smartDraft.ex.map(x=>makeEx(...x));day.type=smartDraft.type;
  day.notes=[day.notes,smartDraft.notes].filter(Boolean).join('\n');
  save();renderForm();alert('個人化課表已套用，可逐組修改並自動儲存。');
+};
+
+
+// AI is opt-in: no health/training data leaves the browser until the button is pressed.
+let aiDraft=null;
+const aiEndpointInput=$('#aiEndpoint');
+aiEndpointInput.value=localStorage.getItem('workout_ai_endpoint')||'';
+aiEndpointInput.addEventListener('change',()=>localStorage.setItem('workout_ai_endpoint',aiEndpointInput.value.trim()));
+const aiStatus=t=>{$('#aiStatus').textContent=t};
+const aiSafe=x=>String(x??'');
+function aiNextDate(){
+ const d=new Date(current+'T12:00:00');d.setDate(d.getDate()+1);
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+$('#aiGenerate').onclick=async()=>{
+ const endpoint=aiEndpointInput.value.trim().replace(/\/+$/,'');
+ if(!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(endpoint)){aiStatus('請先填入已部署的 HTTPS Worker 網址。');return;}
+ const recent=Object.entries(db.days).filter(([date])=>date<=current&&dayTime(current)-dayTime(date)<=28*86400000).sort((a,b)=>a[0].localeCompare(b[0]));
+ const records=recent.map(([date,x])=>({date,type:x.type,minutes:x.minutes,feeling:x.feeling,notes:x.notes,exercises:(x.exercises||[]).map(e=>({name:e.name,weight:e.weight,target:e.target,sets:e.sets.map(z=>({done:!!z.done,reps:z.reps,rir:z.rir,foot:z.foot||''}))}))}));
+ aiStatus('正在分析最近28天紀錄…');$('#aiGenerate').disabled=true;$('#aiApply').classList.add('hidden');aiDraft=null;
+ try{
+  const resp=await fetch(endpoint+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:current,nextDate:aiNextDate(),location:$('#aiLocation').value,recovery:$('#aiRecovery').value,weightKg:Number(day.weight)||60,goal:'精實肌肉線條、腹肌可見、大腿內側更緊實；避免高負荷連續訓練同一肌群',records})});
+  const body=await resp.json().catch(()=>({error:'服務回傳格式錯誤'}));
+  if(!resp.ok)throw new Error(body.error||'HTTP '+resp.status);
+  if(!body.plan||!Array.isArray(body.plan.exercises))throw new Error('AI 未回傳有效課表');
+  aiDraft=body;
+  $('#aiReport').textContent=(body.analysis||'')+'\n'+(body.reason||'');
+  $('#aiPlanPreview').innerHTML='<strong>建議日期：'+esc(body.plan.date||aiNextDate())+'｜'+esc(body.plan.type||'訓練')+'</strong><ol style="padding-left:22px">'+body.plan.exercises.map(e=>'<li>'+esc(e.name)+'｜'+esc(e.weight)+'｜'+esc(e.target)+' × '+Number(e.sets||1)+'組'+(e.reason?'（'+esc(e.reason)+'）':'')+'</li>').join('')+'</ol><p class="muted">AI 建議僅供參考；套用前請確認身體狀況與器械。此操作不會自動覆蓋舊紀錄。</p>';
+  $('#aiApply').classList.remove('hidden');aiStatus('分析完成。請先閱讀理由，再決定是否套用。');
+ }catch(e){aiStatus('AI 分析失敗：'+e.message+'。原有紀錄不受影響。');}
+ finally{$('#aiGenerate').disabled=false;}
+};
+$('#aiApply').onclick=()=>{
+ if(!aiDraft)return;
+ const plan=aiDraft.plan,dt=plan.date||aiNextDate();
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)){alert('AI 回傳日期無效');return;}
+ const existing=db.days[dt];
+ if(existing&&existing.exercises.some(e=>e.sets.some(z=>z.done||z.reps||z.rir))){alert('目標日期已有訓練紀錄，不會覆蓋。請先備份或選其他日期。');return;}
+ if(existing&&existing.exercises.length&&!confirm('目標日期已有未完成的動作，要以AI課表取代嗎？'))return;
+ if(!confirm('確認套用 '+dt+' 的 AI 建議課表？'))return;
+ const x=existing||blank(dt,[]);
+ x.date=dt;x.type=plan.type||'AI 建議課表';
+ x.exercises=plan.exercises.slice(0,12).map(e=>makeEx(String(e.name||'動作'),String(e.weight||'待確認'),String(e.target||'12下'),Math.max(1,Math.min(6,Number(e.sets)||1))));
+ x.notes=[x.notes,'AI分析：'+aiSafe(aiDraft.analysis),'安排理由：'+aiSafe(aiDraft.reason)].filter(Boolean).join('\n');
+ db.days[dt]=x;save();current=dt;day=x;renderForm();renderHistory();alert('已套用 '+dt+' 課表。請依實際恢復情況調整。');
+};
+
+let chatPlanDraft=null;
+$('#previewChatPlan').onclick=()=>{
+ chatPlanDraft=null;$('#applyChatPlan').classList.add('hidden');
+ try{
+  let p=JSON.parse($('#chatPlanJson').value.trim());if(p.plan)p=p.plan;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||!Array.isArray(p.exercises)||p.exercises.length<1||p.exercises.length>20)throw Error('需要 date（YYYY-MM-DD）及 1～20 個 exercises 動作');
+  const ex=p.exercises.map(e=>({name:String(e.name||'').trim(),weight:String(e.weight||'待確認'),target:String(e.target||'12下'),sets:Number(e.sets)}));
+  if(ex.some(e=>!e.name||!Number.isInteger(e.sets)||e.sets<1||e.sets>8))throw Error('動作名稱不可空白；每個動作組數需為1～8');
+  chatPlanDraft={date:p.date,type:String(p.type||'ChatGPT 個人課表'),notes:String(p.notes||''),ex};
+  $('#chatPlanPreview').textContent='日期：'+p.date+'\n類型：'+chatPlanDraft.type+'\n'+ex.map((e,i)=>(i+1)+'. '+e.name+'｜'+e.weight+'｜'+e.target+' × '+e.sets+'組').join('\n')+'\n'+chatPlanDraft.notes;
+  $('#applyChatPlan').classList.remove('hidden');
+ }catch(err){$('#chatPlanPreview').textContent='格式有誤：'+err.message+'。請直接把課表 JSON 完整貼上。'}
+};
+$('#applyChatPlan').onclick=()=>{
+ if(!chatPlanDraft)return;
+ const p=chatPlanDraft,old=db.days[p.date];
+ if(old&&old.exercises.some(e=>e.sets.some(z=>z.done||z.reps||z.rir))){alert('這個日期已有訓練紀錄，為避免覆蓋，匯入已取消。');return;}
+ if(old&&old.exercises.length&&!confirm('此日期已有尚未完成的課表，要取代嗎？'))return;
+ const x=old||blank(p.date,[]);x.type=p.type;x.notes=[x.notes,p.notes].filter(Boolean).join('\n');x.exercises=p.ex.map(e=>makeEx(e.name,e.weight,e.target,e.sets));
+ db.days[p.date]=x;current=p.date;day=x;save();renderForm();renderHistory();
+ document.querySelector('[data-tab="today"]').click();window.scrollTo({top:0,behavior:'smooth'});alert('課表已匯入 '+p.date+'，可逐組勾選。');
 };
 
 renderForm();refreshFinish();renderHistory();window.addEventListener('pagehide',()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}});
